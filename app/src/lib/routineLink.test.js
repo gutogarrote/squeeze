@@ -48,8 +48,10 @@ describe('parseRoutineLink', () => {
   ])('rejects %s (%s)', (search, reason) => {
     expect(parseRoutineLink(search)).toMatchObject({ status: 'invalid', reason });
   });
-  test('rejects more than 40 tasks', () => {
-    const tasks = Array.from({ length: 41 }, (_, i) => `T${i}-1`).join('.');
+  test('accepts 100 tasks and rejects more', () => {
+    const list = (length) => Array.from({ length }, (_, i) => `T${i}-1`).join('.');
+    expect(parseRoutineLink(`?rotina=3.1500.${list(100)}`).plan.tasks).toHaveLength(100);
+    const tasks = list(101);
     expect(parseRoutineLink(`?rotina=3.1500.${tasks}`)).toMatchObject({ reason: 'too-many-tasks' });
   });
 });

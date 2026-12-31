@@ -37,6 +37,22 @@ export default function TaskListEditor({ items, onChange, newMinutes = 15, buffe
     input?.focus();
   });
 
+  // The keyboard's arrow (Enter) walks name → minutes → next name, and past the last task it
+  // creates another, so a whole list can be typed without leaving the keyboard.
+  const onEnter = (action) => (e) => {
+    // keyCode 229 is an Enter that only confirms text being composed (e.g. Japanese). On
+    // Android isComposing stays true while typing any word, so it cannot be used here.
+    if (e.key !== 'Enter' || e.keyCode === 229) return;
+    e.preventDefault();
+    action(e.currentTarget);
+  };
+  const focusMinutes = (key) => listRef.current?.querySelector(`[data-minutes-key="${key}"]`)?.focus();
+  const afterMinutes = (index) => (input) => {
+    if (index < items.length - 1) listRef.current?.querySelector(`[data-key="${items[index + 1].key}"]`)?.focus();
+    else if (items.length < LIMITS.tasks) add();
+    else input.blur();
+  };
+
   const update = (key, patch) => onChange(items.map((t) => (t.key === key ? { ...t, ...patch } : t)));
   const move = (index, by) => {
     const next = items.slice();
@@ -64,8 +80,11 @@ export default function TaskListEditor({ items, onChange, newMinutes = 15, buffe
                 value={t.name}
                 maxLength={LIMITS.nameLength}
                 placeholder="Nome da tarefa"
+                // "go" shows an arrow and sends Enter; "next" would move focus natively, unseen by us.
+                enterKeyHint="go"
+                onKeyDown={onEnter(() => focusMinutes(t.key))}
                 onChange={(e) => update(t.key, { name: e.target.value })}
-                className="w-full rounded-lg bg-transparent px-2 py-2 text-base text-zinc-100 placeholder:text-zinc-600 focus:bg-white/5 focus:outline-none"
+                className="w-full scroll-mb-48 rounded-lg bg-transparent px-2 py-2 text-base text-zinc-100 placeholder:text-zinc-600 focus:bg-white/5 focus:outline-none"
               />
               <div className="flex gap-4 px-2 pb-2 text-sm text-zinc-400">
                 <label className="flex min-h-9 items-center gap-2">
@@ -91,13 +110,18 @@ export default function TaskListEditor({ items, onChange, newMinutes = 15, buffe
                   <input
                     type="number"
                     inputMode="numeric"
+                    data-minutes-key={t.key}
+                    enterKeyHint="go"
+                    // Selected on focus: typing replaces the suggested minutes.
+                    onFocus={(e) => e.target.select()}
+                    onKeyDown={onEnter(afterMinutes(i))}
                     min={1}
                     max={LIMITS.taskMinutes}
                     aria-label={`Minutos de ${label}`}
                     value={t.minutes}
                     onChange={(e) => update(t.key, { minutes: e.target.value === '' ? '' : Number(e.target.value) })}
                     onBlur={() => update(t.key, { minutes: clampMinutes(t.minutes) })}
-                    className="w-14 rounded-lg bg-white/5 py-1.5 text-center text-base text-zinc-100 focus:outline-none focus:ring-1 focus:ring-lime-300/60"
+                    className="w-14 scroll-mb-32 rounded-lg bg-white/5 py-1.5 text-center text-base text-zinc-100 focus:outline-none focus:ring-1 focus:ring-lime-300/60"
                   />
                   <span className="text-xs text-zinc-500">min</span>
                 </label>

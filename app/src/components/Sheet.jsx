@@ -1,12 +1,24 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+
+// Open sheets, bottom to top: Escape closes only the top one.
+const open = [];
 
 // Bottom sheet / dialog. Escape and the backdrop close it.
 export default function Sheet({ title, onClose, children, footer, wide = false }) {
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; }, [onClose]);
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose?.(); };
+    const self = {};
+    open.push(self);
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || open[open.length - 1] !== self) return;
+      // The other open sheets hear the same event after this one is gone.
+      e.preventDefault();
+      close.current?.();
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    return () => { window.removeEventListener('keydown', onKey); open.splice(open.indexOf(self), 1); };
+  }, []);
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center">

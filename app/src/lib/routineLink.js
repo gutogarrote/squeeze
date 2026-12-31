@@ -7,7 +7,7 @@ import { taskType, typeProps } from './taskTypes';
 
 export const LINK_ERROR = 'Não foi possível abrir a rotina do link. Nada foi alterado.';
 export const NAME_ERROR = 'O link reserva _ para espaços. Remova underscores dos nomes.';
-export const LIMITS = { tasks: 40, taskMinutes: 720, totalMinutes: 1440, nameLength: 80, valueLength: 6000 };
+export const LIMITS = { tasks: 100, taskMinutes: 720, totalMinutes: 1440, nameLength: 80, valueLength: 12000 };
 
 const ESCAPABLE = new Set(Array.from({ length: 95 }, (_, i) => String.fromCharCode(i + 32))
   .filter((char) => !/[A-Za-z0-9_ -]/.test(char)));
