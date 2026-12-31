@@ -59,7 +59,14 @@ O usuário pode:
 - Criar, editar, remover e reordenar tarefas (nome e estimativa em minutos).
 - Importar um plano completo por link (§14).
 
-O campo de deadline fica ao final da lista de tarefas, também na edição durante a execução.
+Criação só pelo teclado: **+ Adicionar tarefa** põe o cursor no nome; a seta (Enter) leva aos
+minutos, já selecionados para substituir; outra seta vai ao nome da tarefa seguinte ou, na última,
+cria uma nova. Uma rotina tem até 100 tarefas.
+
+O campo de deadline fica ao final da lista de tarefas, também na edição durante a execução. Em telas
+de toque ele abre um seletor próprio (hora, depois minutos de 5 em 5, com ajuste de 1 min) com os
+botões Cancelar e Definir; o relógio do sistema não é usado, porque em alguns aparelhos seus botões
+saem da tela. Com mouse e teclado continua sendo o campo de horário do navegador.
 
 Logo acima dele, o app mostra **a que horas a rotina terminaria se começasse agora** (agora + soma das
 estimativas, arredondado para cima ao minuto) e quanto sobra ou passa do deadline. O botão
@@ -376,7 +383,7 @@ Exemplo (o plano de §3):
   literalmente (ou codificados em `%XX`). Emojis são só parte do nome, opcionais.
 - `tipos` é opcional: lista de `normal`, `fixo` ou `folga`, separada por vírgulas, com uma entrada por tarefa e no máximo uma folga.
 - `nome` é opcional; sem ele, a rotina se chama "Rotina fim HH:MM", usando o deadline do link (ex.: "Rotina fim 20:30").
-- Limites: até 40 tarefas, de 1 a 720 min cada, no máximo 1440 min no total.
+- Limites: até 100 tarefas, de 1 a 720 min cada, no máximo 1440 min no total.
 - Abrir um link cria uma rotina em planejamento, sem sobrescrever modelos salvos (o usuário pode salvá-la).
   Se houver uma execução ativa, o app pergunta antes de substituí-la.
 - Links v1/v2 do Ver o Tempo não precisam ser aceitos.

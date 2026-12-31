@@ -13,7 +13,7 @@ Formato: a base https://squeeze.ggarrote.workers.dev/ seguida de ?rotina=3.HHMM.
 - Cada tarefa é Nome-minutos, separada da seguinte por ponto. Os minutos são o que vem depois do último hífen: Treino-5-30 é "Treino-5" com 30 min.
 - Nos nomes das tarefas e da rotina: espaço vira _; letras, números e - vão como estão; pontuação ASCII vira ~ mais o código hexadecimal em maiúsculas (. ~2E, , ~2C, : ~3A, / ~2F, ? ~3F, ! ~21, ( ~28, ) ~29, & ~26, + ~2B, # ~23, = ~3D, ' ~27, " ~22, ; ~3B, @ ~40, ~ ~7E, % ~25). Nunca use underscore literal nem % para caracteres ASCII. Acentos e emojis podem ir literais ou em UTF-8 percent-encoded uma única vez.
 - Opcional: &tipos=normal,fixo,folga com exatamente um tipo por tarefa, na mesma ordem, sem escapar as vírgulas; no máximo uma folga. Sem tipos, todas são normais.
-- Limites: 1 a 40 tarefas, 1 a 720 min cada, até 1440 min no total, nomes com até 80 caracteres, valor de rotina com até 6000 caracteres.
+- Limites: 1 a 100 tarefas, 1 a 720 min cada, até 1440 min no total, nomes com até 80 caracteres, valor de rotina com até 12000 caracteres.
 - Não acrescente outros parâmetros (data, horário de início, cores, ícones).
 Entregue o link clicável e uma conferência: nome da rotina, tarefas com minutos e tipo, deadline e horário ideal de início (deadline menos a soma dos minutos).
 ```
@@ -53,10 +53,10 @@ Os tipos acompanham as rotinas salvas e os links copiados. Se as tarefas fixas n
 
 ## Limites
 
-- De 1 a 40 tarefas.
+- De 1 a 100 tarefas.
 - De 1 a 720 minutos por tarefa, no máximo 1440 minutos no total.
 - Nomes com até 80 caracteres (unidades UTF-16), sem caracteres de controle.
-- Valor de `rotina` com até 6000 caracteres, contados antes de decodificar.
+- Valor de `rotina` com até 12000 caracteres, contados antes de decodificar.
 
 ## Nomes: espaços, pontuação e Unicode
 

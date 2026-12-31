@@ -20,7 +20,7 @@ Tudo no cliente (React + Vite + Tailwind), sem backend. Em `app/src/`:
   `lib/cardSize.js` (altura dos cards, specifications.md §12), `lib/routineSort.js` (ordem da tela de rotinas).
 - `App.jsx`: estado (rascunho, rotinas salvas, execução, ajustes), importação de links, encerramento.
 - `screens/RoutinesScreen.jsx` (tela inicial), `screens/PlanScreen.jsx` e `screens/RunScreen.jsx`; `components/SwipeCard.jsx` (gestos),
-  `TaskListEditor`, `RunEditor`, `EndSheet` (única janela de encerramento), `SettingsSheet`, `RestScreen`, `Sheet`, `PwaUpdateNotice`.
+  `TaskListEditor`, `RunEditor`, `EndSheet` (única janela de encerramento), `SettingsSheet`, `TimeSheet` (horário em telas de toque), `RestScreen`, `Sheet`, `PwaUpdateNotice`.
 - `hooks/`: `useNow` (relógio de 1 s), `useAlerts`, `useRestMode`, `useScreenWakeLock`.
 - `hooks/useListMotion` anima a lista da execução (FLIP): o card concluído sai voando, o adiado
   viaja até o novo lugar; `SwipeCard` cuida do arrasto (painel de ação, resistência, flick, háptico).

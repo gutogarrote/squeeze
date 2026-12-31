@@ -57,6 +57,18 @@ telas conferidas no Chromium em larguras de 320 e 390 px. Publicado em squeeze.g
   reordenação nos dois sentidos, recarga e importação. Sem deploy desta branch.
 
 
+### 2026-12-31 — Criação pelo teclado, seletor de horário próprio e até 100 tarefas
+
+- `TaskListEditor`: seta/Enter vai do nome aos minutos e daí ao próximo nome; na última tarefa, cria
+  outra. Vale no planejamento e na edição durante a rotina.
+- `TimeSheet`: seletor de horário do app em telas de toque, no lugar do relógio do sistema, cujos
+  botões em português saíam da tela em um Galaxy S24. Escape fecha só a janela de cima.
+- Limite de 40 para 100 tarefas; valor do link de 6000 para 12000 caracteres. Versões antigas do
+  app não abrem links com mais de 40 tarefas.
+- Verificação: lint sem avisos, 296 testes e build; criação por Enter e seletor conferidos em
+  Chromium com toque, em 360 e 320 px de largura, no planejamento e na edição. Não verificado em
+  aparelho: a seta dos teclados Samsung e Gboard. APK não compilado localmente (sem mudança nativa).
+
 ### 2026-11-27 — Folga que cresce, marcas de 5 min, tela de rotinas e encerramento único
 
 - Motor: com uma tarefa folga, o tempo que sobra ao concluir devolve às comprimidas o que
